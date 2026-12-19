@@ -153,6 +153,22 @@ function countUp() { $$("#stats dt").forEach(el => { const n = +el.dataset.n, t0
 let tt; function typer() { clearTimeout(tt); const el = $("#type"), w = t("types"); let i = 0, j = 0, del = false; if (matchMedia("(prefers-reduced-motion:reduce)").matches) { el.textContent = w[0]; return; }
   (function tick() { const s = w[i]; el.textContent = s.slice(0, j); if (!del && j === s.length) { del = true; tt = setTimeout(tick, 1600); return; } if (del && j === 0) { del = false; i = (i + 1) % w.length; } j += del ? -1 : 1; tt = setTimeout(tick, del ? 45 : 95); })(); }
 
+/* ---------- hero video ---------- */
+(() => {
+  const fig = $("#heroVis"), v = $("#heroVideo"); if (!fig || !v) return;
+  const small = matchMedia("(max-width:700px)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
+  const still = () => fig.classList.add("no-video");
+  const src = () => small.matches ? "/video/hero-540.mp4" : "/video/hero-720.mp4";
+  if (calm.matches) { still(); return; }
+  if (small.matches) v.setAttribute("poster", "/img/hero-900.webp");
+  if (v.getAttribute("src") !== src()) v.setAttribute("src", src());
+  v.addEventListener("error", still);
+  v.addEventListener("playing", () => fig.classList.add("is-playing"));
+  const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  if (v.readyState >= 2) go(); else v.addEventListener("loadeddata", go, { once: true });
+  setTimeout(() => { if (v.readyState < 2) still(); }, 7000);
+})();
+
 /* ---------- PWA ---------- */
 let deferred; addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#install").hidden = false; });
 $("#install").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("#install").hidden = true; };
