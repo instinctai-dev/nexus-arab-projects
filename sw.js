@@ -1,7 +1,7 @@
-const V = "nexus-v4";
+const V = "nexus-v5";
 const SHELL = ["/", "/index.html", "/css/app.css", "/js/app.js", "/js/data.js", "/img/hero.webp", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png",
   "/fonts/cairo-latin-wght-normal.woff2", "/fonts/cairo-arabic-wght-normal.woff2", "/fonts/el-messiri-arabic-wght-normal.woff2"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {})); });
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("message", e => { if (e.data === "skip") self.skipWaiting(); });
 self.addEventListener("fetch", e => {
