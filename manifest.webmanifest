@@ -1,0 +1,23 @@
+{
+  "name": "Nexus Arab — Projects",
+  "short_name": "Nexus Projects",
+  "description": "Projects portfolio of the Nexus Arab team: websites, SaaS, desktop and mobile apps.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#040814",
+  "theme_color": "#040814",
+  "lang": "en",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Desktop apps", "url": "/?cat=Desktop", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Mobile apps", "url": "/?cat=Mobile", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
