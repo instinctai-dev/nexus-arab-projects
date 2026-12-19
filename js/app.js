@@ -6,21 +6,21 @@ const ls = { get: (k, d) => { try { const v = localStorage.getItem(k); return v 
 /* ---------- i18n ---------- */
 const T = {
   en: { skip: "Skip to projects", nav_projects: "Projects", nav_stack: "Stack", nav_process: "Process", nav_team: "Team", nav_contact: "Contact", install: "Install app", cta_start: "Start a project",
-    eyebrow: "PROJECTS · 2026", h1a: "Products we've", h1b: "for real businesses.", lead: "A curated showcase from the Nexus Arab team — company websites, SaaS platforms, licensed desktop software and mobile apps, shipped to production.",
+    eyebrow: "PROJECTS · 2026", h1a: "Work we've", h1b: "and demos you can open.", lead: "Stores, company sites, SaaS platforms, desktop software and mobile apps we designed and built. Live products and try-it demos, each one labelled for what it is.",
     cta_browse: "Browse projects", cta_talk: "Let's talk", sec_work: "SELECTED WORK", sec_projects: "All projects", search: "Search projects, tech…", empty: "No projects match your search.", reset: "Reset filters",
     sec_tools: "TOOLS", sec_stack: "Our stack", sec_how: "HOW WE WORK", sec_process: "From idea to launch", sec_people: "THE TEAM", sec_team: "People behind the code",
     cta_h: "Have a project in mind?", cta_p: "Tell us what you need — a website, a SaaS, a desktop system or a mobile app. We reply within 24 hours.", cta_wa: "Chat on WhatsApp", cta_mail: "Send an email", rights: "All rights reserved.",
-    prev: "← Previous", next: "Next →", share: "Share", s_projects: "Projects", s_cats: "Categories", s_stack: "Technologies", s_ship: "Shipped",
+    prev: "← Previous", next: "Next →", share: "Share", s_projects: "Projects", s_cats: "Categories", s_stack: "Technologies", s_live: "Live", st_live: "Live", st_demo: "Demo", st_build: "Working build",
     sort_new: "Featured first", sort_az: "Name A–Z", sort_cat: "By category", fav: "Saved", shown: n => `${n} project${n === 1 ? "" : "s"}`, live: "Live demo", code: "Source code", store: "Get the app", soon: "Links coming soon",
     copied: "Link copied", offline: "You're offline — showing saved content", update: "New version available", reload: "Update", installed: "App installed ✓",
     steps: [["Discuss", "We learn your goals, users and requirements."], ["Design", "We craft the UI/UX and plan the solution."], ["Develop", "Clean, scalable, tested code."], ["Deploy", "Launch, monitor and ongoing support."]],
     types: ["built", "launched", "designed", "shipped"] },
   ar: { skip: "تخطي إلى المشاريع", nav_projects: "المشاريع", nav_stack: "التقنيات", nav_process: "طريقة العمل", nav_team: "الفريق", nav_contact: "تواصل", install: "ثبّت التطبيق", cta_start: "ابدأ مشروعك",
-    eyebrow: "المشاريع · 2026", h1a: "منتجات", h1b: "لشركات حقيقية.", lead: "معرض مختار من أعمال فريق Nexus Arab — مواقع شركات ومنصات SaaS وبرامج مكتبية مرخّصة وتطبيقات موبايل، تم تسليمها وتشغيلها فعلياً.",
+    eyebrow: "المشاريع · 2026", h1a: "شغل عملناه", h1b: "وتجارب تقدر تفتحها.", lead: "متاجر ومواقع شركات ومنصات SaaS وبرامج مكتبية وتطبيقات موبايل صممناها وبنيناها. منتجات شغّالة وتجارب تفتحها، وكل واحد مكتوب عليه إيه هو.",
     cta_browse: "تصفّح المشاريع", cta_talk: "كلّمنا", sec_work: "أعمال مختارة", sec_projects: "كل المشاريع", search: "ابحث في المشاريع أو التقنيات…", empty: "مفيش مشاريع مطابقة للبحث.", reset: "إعادة ضبط الفلاتر",
     sec_tools: "الأدوات", sec_stack: "التقنيات اللي بنستخدمها", sec_how: "طريقة شغلنا", sec_process: "من الفكرة للإطلاق", sec_people: "الفريق", sec_team: "الناس اللي ورا الكود",
     cta_h: "عندك مشروع في دماغك؟", cta_p: "قولنا محتاج إيه — موقع أو SaaS أو سيستم مكتبي أو تطبيق موبايل. بنرد خلال 24 ساعة.", cta_wa: "كلّمنا واتساب", cta_mail: "ابعت إيميل", rights: "جميع الحقوق محفوظة.",
-    prev: "السابق ←", next: "→ التالي", share: "مشاركة", s_projects: "مشروع", s_cats: "تصنيفات", s_stack: "تقنية", s_ship: "تم تسليمه",
+    prev: "السابق ←", next: "→ التالي", share: "مشاركة", s_projects: "مشروع", s_cats: "تصنيفات", s_stack: "تقنية", s_live: "شغّال", st_live: "شغّال", st_demo: "ديمو", st_build: "نسخة شغالة",
     sort_new: "المميز أولاً", sort_az: "الاسم أ–ي", sort_cat: "حسب التصنيف", fav: "المحفوظة", shown: n => `${n} مشروع`, live: "تجربة مباشرة", code: "الكود المصدري", store: "حمّل التطبيق", soon: "الروابط قريباً",
     copied: "تم نسخ الرابط", offline: "أنت بدون إنترنت — عرض المحتوى المحفوظ", update: "إصدار جديد متاح", reload: "تحديث", installed: "تم تثبيت التطبيق ✓",
     steps: [["نتناقش", "نفهم أهدافك ومستخدميك ومتطلباتك."], ["نصمّم", "نصمم الواجهات وتجربة الاستخدام ونخطط الحل."], ["نبرمج", "كود نظيف وقابل للتوسع ومُختبر."], ["نُطلق", "إطلاق ومتابعة ودعم مستمر."]],
@@ -49,14 +49,16 @@ function applyLang() {
 /* ---------- static bits ---------- */
 function renderStats() {
   const tech = new Set(P.flatMap(p => p.tags)).size;
-  const items = [[P.length, t("s_projects")], [D.cats.length, t("s_cats")], [tech, t("s_stack")]];
+  const live = P.filter(p => p.st === "live").length;
+  const items = [[P.length, t("s_projects")], [live, t("s_live")], [D.cats.length, t("s_cats")], [tech, t("s_stack")]];
   $("#stats").innerHTML = items.map(([n, l]) => `<div><dt data-n="${n}">${n}</dt><dd>${l}</dd></div>`).join("");
 }
-$("#marq").innerHTML = [...D.stack, ...D.stack].map(s => `<span>${esc(s)}</span>`).join("");
+const STACK = [...new Set(P.flatMap(p => p.tags))];
+$("#marq").innerHTML = [...STACK, ...STACK].map(s => `<span>${esc(s)}</span>`).join("");
 $("#yr").textContent = new Date().getFullYear();
 $("#wa").href = `https://wa.me/${D.brand.whatsapp}?text=${encodeURIComponent("Hi Nexus Arab 👋")}`;
-$("#mail").href = `mailto:${D.brand.email}`;
-$("#soc").innerHTML = Object.entries(D.brand.socials).filter(([, u]) => u).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${k}</a>`).join("") || `<a href="mailto:${D.brand.email}">${esc(D.brand.email)}</a>`;
+$("#mail").href = `mailto:${D.brand.email}`; if (!D.brand.email) $("#mail").hidden = true;
+$("#soc").innerHTML = Object.entries(D.brand.socials).filter(([, u]) => u).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${k}</a>`).join("") || (D.brand.whatsapp ? `<a href="https://wa.me/${D.brand.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : "");
 function renderTeam() {
   $("#teamGrid").innerHTML = D.team.map(m => `<div class="member rv"><div class="av">${esc(m.name.trim()[0])}</div><h4>${esc(m.name)}</h4><p>${esc(L(m.role))}</p><div class="tags">${m.skills.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("");
 }
@@ -82,7 +84,7 @@ function renderGrid() {
   const r = filtered(), g = $("#grid");
   g.className = "grid-p" + (st.view === "list" ? " list" : "");
   g.innerHTML = r.map((p, i) => `<div class="card" tabindex="0" role="button" data-id="${p.id}" aria-label="${esc(p.title)}" style="animation-delay:${Math.min(i, 12) * 40}ms">
-    <div class="c-img"><img src="${thumb(p)}" alt="${esc(p.title)}" loading="${i < 4 ? "eager" : "lazy"}" decoding="async" width="900" height="600"><span class="badge">${L(D.catLabels[p.cat])}</span>${p.featured ? `<span class="star">★</span>` : ""}
+    <div class="c-img"><img src="${thumb(p)}" alt="${esc(p.title)}" loading="${i < 4 ? "eager" : "lazy"}" decoding="async" width="1000" height="563"><span class="badge">${L(D.catLabels[p.cat])}</span><span class="badge st ${p.st}">${t("st_" + p.st)}</span>${p.featured ? `<span class="star">★</span>` : ""}
     <button class="fav" data-fav-id="${p.id}" aria-pressed="${st.favs.has(p.id)}" aria-label="Save">${heart}</button></div>
     <div class="c-body"><div class="c-top"><h3>${esc(p.title)}</h3><small>${p.year}</small></div><p>${esc(L({ en: p.en, ar: p.ar }))}</p><div class="tags">${p.tags.map(x => `<span>${esc(x)}</span>`).join("")}</div></div></div>`).join("");
   $("#count").textContent = t("shown")(r.length); $("#empty").hidden = r.length > 0;
@@ -107,7 +109,8 @@ let current = null, lastFocus = null;
 const go = id => { location.hash = `#/p/${id}`; };
 function openModal(id) {
   const p = byId[id]; if (!p) return; current = id; const m = $("#modal"); if (m.hidden) lastFocus = document.activeElement;
-  $("#mImg").src = full(p); $("#mImg").alt = p.title; $("#mCat").textContent = L(D.catLabels[p.cat]); $("#mYear").textContent = p.year;
+  $("#mImg").src = full(p); $("#mImg").alt = p.title; $("#mCat").textContent = L(D.catLabels[p.cat]); $("#mYear").textContent = p.year; $("#mSt").textContent = t("st_" + p.st); $("#mSt").className = "badge st " + p.st;
+  const nt = p.note ? L(p.note) : ""; $("#mNote").textContent = nt; $("#mNote").hidden = !nt;
   $("#mTitle").textContent = p.title; $("#mDesc").textContent = L({ en: p.en, ar: p.ar }); $("#mTags").innerHTML = p.tags.map(x => `<span>${esc(x)}</span>`).join("");
   const link = (u, label, cls = "") => u ? `<a class="btn ${cls} sm" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : "";
   $("#mAct").innerHTML = link(p.live, `${t("live")} ↗`) + link(p.store, t("store"), "ghost") + link(p.github, t("code"), "ghost") || `<span class="soon">${t("soon")}</span>`;
